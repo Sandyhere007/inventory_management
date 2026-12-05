@@ -1,0 +1,14 @@
+# Render Blueprint: New + > Blueprint > pick this repo.
+# The database lives on Neon (free, no expiry) rather than Render Postgres (free tier expires after 30 days).
+services:
+  - type: web
+    name: inventory-api
+    runtime: docker
+    plan: free
+    healthCheckPath: /health
+    autoDeploy: true
+    envVars:
+      - key: DATABASE_URL
+        sync: false          # paste your Neon connection string in the Render dashboard
+      - key: SECRET_KEY
+        generateValue: true  # Render generates a strong random value
